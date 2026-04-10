@@ -1,6 +1,7 @@
 using System;
 using System.IO.Ports; // 这样写代码时就不用写一长串前缀了
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WinFormsApp1
 {
@@ -33,6 +34,10 @@ namespace WinFormsApp1
                 MessageBox.Show("初始化失败: " + ex.Message);
             }
             serialPort1.DataReceived += serialPort1_DataReceived;
+
+
+            track1_text.Text = $"当前数值: {trackBar1.Value}";
+            progressBar1.Value = trackBar1.Value;
         }
 
         // 3. 按钮点击事件
@@ -85,7 +90,8 @@ namespace WinFormsApp1
             string data = serialPort1.ReadExisting();
 
             // 跨线程更新 UI（记住这个 Invoke，这是为了防止界面崩溃）
-            this.Invoke(new Action(() => {
+            this.Invoke(new Action(() =>
+            {
                 textBox1.AppendText(data);
                 // 核心代码：将光标移到最后，并滚动到光标处
                 textBox1.SelectionStart = textBox1.Text.Length;
@@ -111,6 +117,101 @@ namespace WinFormsApp1
                 // 发送字节数组（这是最扎实的工业发法）
                 serialPort1.Write(frame, 0, frame.Length);
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string txt = textBox2.Text;// 从输入框拿字符串
+                int num = int.Parse(txt); // 转成整数
+                int result = num * num; // 算个平方
+                MessageBox.Show($"输入的数是 {num}，它的平方是 {result}"); // 显示结果
+                textBox3.Text = result.ToString(); // 把结果也显示在另一个输入框里
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("请输入一个有效的整数: " + ex.Message);
+
+            }
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+        int time = 0;
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            time++;
+            timertext.Text = $"已走过{time}秒";
+        }
+
+        private void textBox4_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBox1.Checked)
+            {
+                timer1.Start();
+            }
+            else
+            {
+                timer1.Stop();
+            }
+        }
+
+
+
+        // 1. 无论是鼠标拖动，还是代码修改，只要值变了，就执行这里
+        private void trackBar1_ValueChanged(object sender, EventArgs e)
+        {
+            // 统一在这里更新界面，再也不用抄两遍了
+            track1_text.Text = $"当前数值: {trackBar1.Value}";
+            progressBar1.Value = trackBar1.Value;
+        }
+
+        private void progressBar1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBox2.SelectedIndex == 0)
+            {
+                trackBar1.Value = 20;
+
+            }
+            else if (comboBox2.SelectedIndex == 1)
+            {
+                trackBar1.Value = 40;
+            }
+            else if (comboBox2.SelectedIndex == 2)
+            {
+                trackBar1.Value = 60;
+            }
+            else if (comboBox2.SelectedIndex == 3)
+            {
+                trackBar1.Value = 80;
+            }
+            else if (comboBox2.SelectedIndex == 4)
+            {
+                trackBar1.Value = 100;
+            }
+        }
+
+        private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }
